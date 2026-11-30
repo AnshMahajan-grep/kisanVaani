@@ -1,5 +1,5 @@
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
 const DEFAULT_TIMEOUT_MS = 8000;
 
 const LANGUAGE_NAMES = {
@@ -119,7 +119,7 @@ export async function generateAIResponse(payload, options = {}) {
         model,
         messages,
         temperature: 0.35,
-        max_tokens: 260,
+        max_tokens: 650,
       }),
       signal: controller.signal,
     });

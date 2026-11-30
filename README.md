@@ -29,7 +29,7 @@ KisanVaani is a voice-first agricultural market intelligence assistant built for
 
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, Lucide Icons
 - **Backend API:** Node.js + Express (`server/app.mjs`, `server/groqService.mjs`)
-- **AI Layer (Optional):** Groq Chat Completions API (`llama-3.3-70b-versatile`) for natural multilingual explanations & follow-ups, with automatic deterministic fallback
+- **AI Layer (Optional):** Groq Chat Completions API (`openai/gpt-oss-20b`) for natural multilingual explanations & follow-ups, with automatic deterministic fallback
 - **Voice:** Browser Web Speech API + SpeechSynthesis API
 - **Data & NLU:** Local JSON demonstration dataset (`src/data/mandis.json`) + deterministic multilingual entity extractor (`src/utils/nlu.ts`) + deterministic net-earnings engine (`src/utils/mandiEngine.ts`)
 - **Containerization:** Docker Compose (`backend` + `kisanvaani` Nginx frontend)
