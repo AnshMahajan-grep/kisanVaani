@@ -1,47 +1,118 @@
-# KisanVaani – Your Voice, Your Market, Your Decision
+# 🌾 KisanVaani — Your Voice, Your Market, Your Decision
 
-KisanVaani is a voice-first agricultural market intelligence assistant built for Indian farmers. It lets farmers speak naturally in **Gujarati (`gu-IN`)**, **Hindi (`hi-IN`)**, or **English (`en-IN`)** (including mixed Hinglish/Gujlish phrases) to compare **3 nearby mandis** and calculate **estimated net earnings** after transportation, loading/unloading, market fees, and other expenses.
+<div align="center">
 
-> **Important Notice (SAMPLE DATA):** All mandi prices, 7-day trends, and weather scenarios in this hackathon prototype are **SAMPLE DATA** for demonstration purposes and are not live APMC market rates.
+![KisanVaani Banner](https://img.shields.io/badge/KisanVaani-Voice%20Powered%20Mandi%20Intelligence-16a34a?style=for-the-badge&logo=leaf&logoColor=white)
 
----
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite)](https://vite.dev)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-## Core Features
+**A voice-first agricultural market intelligence app built for Indian farmers.**  
+Speak naturally in Hindi, Gujarati, or English → get spoken mandi recommendations & net earnings.
 
-### P0 – Voice-First Mandi Comparison Workflow
-- **Multilingual Voice Input & Spoken Responses:** Uses Browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) and `SpeechSynthesis` API for Gujarati, Hindi, and English.
-- **Multilingual & Mixed-Language NLU:** Extracts crop name (including regional names like *tameta*, *tamatar*, *magfali*, *kanda*, *kapas*), quantity (`kg`, `quintal`, `ton`, `man`), and village/city from natural speech.
-- **Spoken Follow-up Questions:** Automatically detects missing details (crop, quantity, or location) and asks a spoken follow-up question in the farmer's selected language.
-- **Net Earnings Calculation:**
-  - `Gross Revenue = (Quantity in kg / 100) × Modal Price per Quintal`
-  - `Net Earnings = Gross Revenue − Transportation − Loading/Unloading − Market Fees − Other Expenses`
-- **3-Mandi Comparison & Recommendation:** Highlights the most profitable mandi and explains *why* (for example, when a closer mandi with lower transport expenses beats a distant mandi with a higher modal price).
-- **Resilient Fallbacks:** Includes clear microphone permission handling, noisy-environment retry, inline detail correction, and full text-input fallback for browsers without Web Speech support.
+[✨ Features](#-features) • [🏗️ Architecture](#️-architecture) • [🚀 Quick Start](#-quick-start) • [📸 Screenshots](#-screenshots--demo) • [🗺️ Roadmap](#️-future-roadmap)
 
-### P1 – Additional Selling Decision Tools
-- **Sell Now vs Wait:** Illustrative insight using sample 7-day price trends and crop perishability.
-- **Minimum Selling Price Calculator:** Computes the minimum ₹/quintal needed to cover expenses and desired profit.
-- **Weather Awareness:** Sample weather scenarios showing how rain, humidity, or heat impact transport and selling urgency.
+</div>
 
 ---
 
-## Tech Stack
-
-- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, Lucide Icons
-- **Backend API:** Node.js + Express (`server/app.mjs`, `server/groqService.mjs`)
-- **AI Layer (Optional):** Groq Chat Completions API (`openai/gpt-oss-20b`) for natural multilingual explanations & follow-ups, with automatic deterministic fallback
-- **Voice:** Browser Web Speech API + SpeechSynthesis API
-- **Data & NLU:** Local JSON demonstration dataset (`src/data/mandis.json`) + deterministic multilingual entity extractor (`src/utils/nlu.ts`) + deterministic net-earnings engine (`src/utils/mandiEngine.ts`)
-- **Containerization:** Docker Compose (`backend` + `kisanvaani` Nginx frontend)
+> **⚠️ SAMPLE DATA NOTICE:** All mandi prices, 7-day trends, and weather scenarios in this prototype are **sample data for demonstration only** — not live APMC rates.
 
 ---
 
-## Quick Start with Docker Compose (Recommended)
+## ✨ Features
+
+### 🎙️ Voice-First Mandi Comparison (Core)
+
+| Feature | Description |
+|---|---|
+| **Multilingual Voice Input** | Speak in Gujarati (`gu-IN`), Hindi (`hi-IN`), or English (`en-IN`) using the browser's Web Speech API |
+| **Mixed-Language NLU** | Understands Hinglish & Gujlish blends: *"500 kilo tamatar Bangalore mein"*, *"magfali Rajkot"* |
+| **Groq AI Conversational Layer (Optional)** | Explains deterministic mandi results and answers follow-ups naturally using Groq (`openai/gpt-oss-20b`), with automatic fallback |
+| **Smart Follow-ups** | Detects missing crop/quantity/location and asks targeted spoken questions |
+| **3-Mandi Net Earnings Comparison** | Calculates: `Gross Revenue − Transport − Loading − Market Fees − Other Expenses` |
+| **Best Mandi Recommendation** | Highlights the most profitable mandi and explains *why* (e.g., closer mandi beats higher-price-but-distant market) |
+| **Text Input Fallback** | Full keyboard support for browsers without Web Speech API (e.g., Firefox) |
+| **Inline Detail Correction** | Edit crop/quantity/location without starting over |
+
+### 📊 Smart Crop Market Dashboard (New!)
+
+| Feature | Description |
+|---|---|
+| **Price Trend Charts** | Interactive 7-day price sparklines for 12 major crops with area fill |
+| **Smart Sell Insight** | AI-style recommendation combining perishability + trend direction |
+| **Profit Potential Meter** | Visual bar showing relative earnings potential per crop |
+| **Perishability Clock** | Shelf-life visualizer showing urgency to sell |
+| **Top Crops by Value** | Ranked crop selector with live trend badges |
+| **Min/Max/Modal Breakdown** | Detailed price bands with day-by-day data points |
+
+### 🛠️ Selling Decision Toolkit
+
+| Tool | Description |
+|---|---|
+| **Sell Now vs Wait** | Perishability + 7-day trend analysis with intelligent advice |
+| **Minimum Selling Price Calculator** | Computes breakeven + desired profit; gap alert if market rate is insufficient |
+| **Weather Awareness Panel** | Sample weather scenarios (rain, heatwave, sunny) with harvest impact advisories |
+
+### 🌐 Multilingual & Accessible
+
+- Full UI in **English, Hindi, and Gujarati** — including labels, follow-ups, voice synthesis, and all tool descriptions
+- Responsive design for **mobile, tablet, and desktop**
+- ARIA labels, keyboard navigation, and high-contrast colors
+
+---
+
+## 🏗️ Architecture
+
+```
+kisanVaani/
+├── server/
+│   ├── app.mjs                        # Express API (/api/health, /api/chat)
+│   ├── groqService.mjs                # Groq LLM integration + deterministic fallback
+│   ├── index.mjs                      # Backend server entrypoint
+│   └── groqService.test.ts            # Backend & fallback tests
+├── src/
+│   ├── App.tsx                        # Root app with tab navigation (Voice | Dashboard)
+│   ├── components/
+│   │   ├── CropDashboard.tsx          # Smart crop market dashboard
+│   │   ├── MandiComparisonSection.tsx # Recommended mandi hero card + 3-mandi grid
+│   │   └── DecisionToolsSection.tsx   # Sell timing, MSP calculator, weather panel
+│   ├── hooks/
+│   │   └── useVoiceAssistant.ts       # Web Speech API + SpeechSynthesis hook
+│   ├── utils/
+│   │   ├── aiClient.ts                # Frontend /api/chat client & follow-up fallbacks
+│   │   ├── mandiEngine.ts             # Net earnings calculator & hub matching
+│   │   ├── nlu.ts                     # Multilingual entity extractor (NLU)
+│   │   └── mandiEngine.test.ts        # Unit tests
+│   ├── data/
+│   │   └── mandis.json                # Sample dataset: 12 crops × 5 regional hubs
+│   ├── i18n/
+│   │   └── translations.ts            # UI strings in EN / HI / GU
+│   ├── types/
+│   │   └── kisanvaani.ts              # TypeScript types
+│   └── index.css                      # Tailwind + custom animations
+├── Dockerfile                         # Frontend Nginx multi-stage build
+├── Dockerfile.backend                 # Backend Node.js Express image
+├── nginx.conf                         # Production Nginx + /api proxy config
+└── docker-compose.yml                 # One-command startup (with or without GROQ_API_KEY)
+```
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Docker Compose (Recommended — no Node.js needed)
 
 KisanVaani works **with or without** a Groq API key. No `.env` file is required.
 
 ### Option A: Run without an API key (Deterministic Fallback Mode)
 ```bash
+git clone https://github.com/Jenil1905/kisanVaani.git
+cd kisanVaani
 docker compose up --build
 ```
 
@@ -51,19 +122,21 @@ Pass your Groq API key via environment variable (or in an untracked `.env` file 
 GROQ_API_KEY=your_groq_api_key_here docker compose up --build
 ```
 
-Once started, open:
-- **http://localhost:3000**
+Once started, open **http://localhost:3000** in Chrome or Edge for the best voice experience.
 
-To stop:
 ```bash
+# Stop
 docker compose down
 ```
 
----
+### Option 2: Local Development
 
-## Local Development
+**Prerequisites:** Node.js 18+
 
 ```bash
+git clone https://github.com/Jenil1905/kisanVaani.git
+cd kisanVaani
+
 # Install dependencies
 npm install
 
@@ -76,13 +149,143 @@ GROQ_API_KEY=your_groq_api_key_here npm run server
 # Terminal 2: Start Vite frontend (port 5173, proxies /api to 3001)
 npm run dev
 
-# Build production bundle
+# Build for production
 npm run build
+npm run preview
+```
+
+### Environment
+
+No `.env` file or API keys are required. Everything runs locally in the browser.
+
+---
+
+## 🌐 Browser Compatibility
+
+| Browser | Voice Input | Voice Output | Text Input |
+|---|:---:|:---:|:---:|
+| Chrome (desktop & Android) | ✅ Full | ✅ Full | ✅ |
+| Edge (desktop) | ✅ Full | ✅ Full | ✅ |
+| Safari (iOS 17+) | ⚠️ Partial | ✅ Full | ✅ |
+| Firefox | ❌ (no Web Speech) | ⚠️ Partial | ✅ Fallback |
+
+> KisanVaani shows a friendly notice when voice isn't supported, with full text-input mode.
+
+---
+
+## 📸 Screenshots / Demo
+
+### Voice Assistant — Mandi Comparison
+The core workflow: speak your crop, quantity and location → get spoken recommendation of the best mandi with net earnings after all expenses.
+
+### Smart Crop Market Dashboard
+Browse price trends for 12 major crops — tomatoes, wheat, cotton, groundnut, mango and more — with 7-day sparklines, smart sell insights, and perishability urgency indicators.
+
+### Minimum Selling Price Calculator
+Enter your desired profit → instantly see the minimum ₹/quintal you need. Alert if the best mandi rate doesn't cover your target.
+
+### Weather Awareness
+Sample weather scenarios (sunny, light rain, heatwave) with tailored advisories on transport risk and harvest urgency.
+
+---
+
+## 🧪 Running Tests
+
+```bash
+npm test
+```
+
+Tests cover:
+- NLU entity extraction (crop, quantity, location) across EN/HI/GU/mixed
+- Mandi net earnings calculation
+- Hub fallback matching for unrecognized locations
+
+---
+
+## 🌱 Supported Crops
+
+| Crop | EN | HI | GU |
+|------|----|----|-----|
+| Tomatoes | Tomatoes | टमाटर | ટમેટા |
+| Onions | Onions | प्याज | ડુંગળી |
+| Potatoes | Potatoes | आलू | બટાકા |
+| Wheat | Wheat | गेहूं | ઘઉં |
+| Cotton | Cotton | कपास | કપાસ |
+| Groundnut | Groundnut | मूंगफली | મગફળી |
+| Rice | Rice | चावल | ચોખા |
+| Soybean | Soybean | सोयाबीन | સોयاबीन |
+| Maize | Maize | मक्का | મકাઈ |
+| Mustard | Mustard | सरसों | સraso |
+| Chilli | Chilli | मिर्च | મرchun |
+| Mango | Mango | आम | કેरी |
+
+---
+
+## 🗺️ Future Roadmap
+
+### Near-Term
+- [ ] **Live APMC Data Integration** — Connect to Agmarknet / data.gov.in APIs for real-time mandi prices
+- [ ] **GPS-Based Location Detection** — Auto-detect farmer's location instead of typing city name
+- [ ] **WhatsApp Bot** — Send mandi comparison via WhatsApp message for feature phones
+- [ ] **Offline Mode** — Service worker for use in low-connectivity rural areas
+
+### Medium-Term
+- [ ] **More Languages** — Marathi, Punjabi, Telugu, Kannada, Tamil
+- [ ] **Historical Price Charts** — 30-day and 90-day price history
+- [ ] **Crop-Season Calendar** — Optimal sowing and harvesting windows
+- [ ] **Government Scheme Alerts** — MSP announcements, PM-KISAN, subsidy information
+
+### Long-Term
+- [ ] **AI Price Prediction** — ML-based short-term price forecasting
+- [ ] **Farmer Community** — Peer-to-peer price sharing and tips
+- [ ] **Logistics Matching** — Connect farmers with transporters for better rates
+- [ ] **FPO Dashboard** — Aggregate data view for Farmer Producer Organizations
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **UI Framework** | React 19 + TypeScript 5.7 |
+| **Build Tool** | Vite 6 |
+| **Styling** | Tailwind CSS 4 + custom CSS animations |
+| **Icons** | Lucide React |
+| **Voice Input** | Web Speech API (`SpeechRecognition / webkitSpeechRecognition`) |
+| **Voice Output** | Web Speech Synthesis API (`SpeechSynthesisUtterance`) |
+| **NLU** | Custom deterministic entity extractor (no external API) |
+| **Data** | Local JSON dataset — 12 crops × 5 regional hubs |
+| **Testing** | Vitest |
+| **Containerization** | Docker + Nginx |
+| **Deployment** | Static SPA — deployable to Vercel, Netlify, GitHub Pages, or any CDN |
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! Please open an issue first to discuss major changes.
+
+```bash
+# Fork the repo
+git checkout -b feature/your-feature
+npm test  # make sure tests pass
+git commit -m "feat: your feature description"
+git push origin feature/your-feature
+# Open a PR
 ```
 
 ---
 
-## Browser Notes for Voice Recognition
+## 📄 License
 
-- **Best experience:** Google Chrome or Microsoft Edge (desktop or Android) with microphone permission enabled.
-- **Unsupported browsers (e.g., Firefox):** KisanVaani automatically displays a clear fallback notice and provides full text-input and one-tap example support.
+MIT © KisanVaani Contributors
+
+---
+
+<div align="center">
+
+**Built with ❤️ for the 700 million farmers of India**
+
+*"Every rupee saved on transport is a rupee earned by the farmer."*
+
+</div>
