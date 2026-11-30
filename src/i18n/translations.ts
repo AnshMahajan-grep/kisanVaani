@@ -12,6 +12,9 @@ export interface UIStrings {
   listening: string;
   listeningHint: string;
   processing: string;
+  aiThinking: string;
+  followUpHeading: string;
+  followUpChips: string[];
   speaking: string;
   stopSpeaking: string;
   hearAgain: string;
@@ -97,6 +100,14 @@ export const TRANSLATIONS: Record<LanguageCode, UIStrings> = {
     listening: 'Listening... Speak now',
     listeningHint: 'Say crop, quantity (kg/quintal), and your city or village',
     processing: 'Checking nearby mandis...',
+    aiThinking: 'Preparing response...',
+    followUpHeading: 'Ask a follow-up question:',
+    followUpChips: [
+      'Why should I sell in this mandi?',
+      'What if I wait two more days?',
+      'Which mandi is closest?',
+      'Explain this in simple Gujarati',
+    ],
     speaking: 'Speaking recommendation...',
     stopSpeaking: 'Stop Voice',
     hearAgain: 'Hear Recommendation Again',
@@ -190,6 +201,14 @@ export const TRANSLATIONS: Record<LanguageCode, UIStrings> = {
     listening: 'सुन रहा हूँ... अब बोलें',
     listeningHint: 'फसल, मात्रा (किलो/क्विंटल) और शहर या गाँव का नाम बोलें',
     processing: 'नजदीकी मंडियाँ देख रहा हूँ...',
+    aiThinking: 'जवाब तैयार कर रहा हूँ...',
+    followUpHeading: 'आगे का सवाल पूछें:',
+    followUpChips: [
+      'मुझे इसी मंडी में क्यों बेचना चाहिए?',
+      'अगर मैं दो दिन और रुकूं तो?',
+      'सबसे नजदीकी मंडी कौन सी है?',
+      'इसमें मेरा शुद्ध मुनाफ़ा कितना होगा?',
+    ],
     speaking: 'सलाह सुना रहा हूँ...',
     stopSpeaking: 'आवाज़ रोकें',
     hearAgain: 'सलाह फिर से सुनें',
@@ -283,6 +302,14 @@ export const TRANSLATIONS: Record<LanguageCode, UIStrings> = {
     listening: 'સાંભળી રહ્યો છું... હવે બોલો',
     listeningHint: 'પાક, જથ્થો (કિલો/ક્વિન્ટલ) અને ગામ કે શહેરનું નામ બોલો',
     processing: 'નજીકની મંડીઓ તપાસી રહ્યો છું...',
+    aiThinking: 'જવાબ તૈયાર કરી રહ્યો છું...',
+    followUpHeading: 'આગળનો પ્રશ્ન પૂછો:',
+    followUpChips: [
+      'મારે આ જ મંડીમાં કેમ વેચવું જોઈએ?',
+      'જો હું બે દિવસ રાહ જોઉં તો?',
+      'સૌથી નજીકની મંડી કઈ છે?',
+      'મને સરળ ગુજરાતીમાં સમજાવો',
+    ],
     speaking: 'સલાહ સંભળાવી રહ્યો છું...',
     stopSpeaking: 'અવાજ બંધ કરો',
     hearAgain: 'સલાહ ફરીથી સાંભળો',

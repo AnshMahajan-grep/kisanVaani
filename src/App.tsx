@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Edit3,
+  Loader2,
   MessageSquare,
   Mic,
   MicOff,
@@ -17,6 +18,12 @@ import { TRANSLATIONS } from './i18n/translations';
 import { useVoiceAssistant } from './hooks/useVoiceAssistant';
 import { compareMandis } from './utils/mandiEngine';
 import { extractEntities } from './utils/nlu';
+import {
+  buildFollowUpFallback,
+  detectRequestedLanguage,
+  mapHistoryForBackend,
+  requestAIChatResponse,
+} from './utils/aiClient';
 import { MandiComparisonSection } from './components/MandiComparisonSection';
 import { DecisionToolsSection } from './components/DecisionToolsSection';
 import type {
@@ -46,6 +53,7 @@ export function App() {
   const [messages, setMessages] = useState<ConversationMessage[]>([]);
   const [comparison, setComparison] = useState<ComparisonResult | null>(null);
   const [isEditingDetails, setIsEditingDetails] = useState(false);
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
 
   const t = TRANSLATIONS[lang];
   const voice = useVoiceAssistant();
@@ -67,23 +75,43 @@ export function App() {
   );
 
   const runComparisonAndSpeak = useCallback(
-    (crop: CropId, quantityKg: number, location: string, activeLang: LanguageCode) => {
+    async (
+      crop: CropId,
+      quantityKg: number,
+      location: string,
+      activeLang: LanguageCode,
+      userQuery: string,
+      historySnapshot: ConversationMessage[]
+    ) => {
       const result = compareMandis(crop, quantityKg, location);
       setComparison(result);
       setExpectedMissing(undefined);
-      const summary = result.spokenSummary[activeLang];
-      appendMessage('assistant', summary, activeLang);
-      voice.speak(summary, activeLang);
+
+      const fallbackText = result.spokenSummary[activeLang];
+      setIsGeneratingAI(true);
+      const aiRes = await requestAIChatResponse({
+        message: userQuery,
+        language: activeLang,
+        extracted: { crop, quantityKg, location },
+        comparison: result,
+        history: mapHistoryForBackend(historySnapshot),
+        fallbackText,
+      });
+      setIsGeneratingAI(false);
+
+      appendMessage('assistant', aiRes.reply, activeLang);
+      voice.speak(aiRes.reply, activeLang);
     },
     [appendMessage, voice]
   );
 
   const processUserQuery = useCallback(
-    (rawText: string, activeLang: LanguageCode = lang) => {
+    async (rawText: string, activeLang: LanguageCode = lang) => {
       const trimmed = rawText.trim();
       if (!trimmed) return;
 
       const ui = TRANSLATIONS[activeLang];
+      const historySnapshot = messages;
       appendMessage('farmer', trimmed, activeLang);
 
       const newlyExtracted = extractEntities(trimmed, expectedMissing);
@@ -91,6 +119,34 @@ export function App() {
       // If user asks a fresh complete query when a comparison was already shown, start fresh
       const isFreshComplete =
         Boolean(newlyExtracted.crop && newlyExtracted.quantityKg && newlyExtracted.location);
+
+      // Contextual follow-up question on an existing comparison (e.g. "Why this mandi?", "What if I wait 2 days?")
+      const isFollowUpOnExistingComparison =
+        Boolean(comparison) &&
+        !expectedMissing &&
+        !isFreshComplete &&
+        !newlyExtracted.crop &&
+        !newlyExtracted.quantityKg &&
+        !newlyExtracted.location;
+
+      if (isFollowUpOnExistingComparison && comparison) {
+        const replyLang = detectRequestedLanguage(trimmed, activeLang);
+        const fallback = buildFollowUpFallback(trimmed, comparison, replyLang);
+        setIsGeneratingAI(true);
+        const aiRes = await requestAIChatResponse({
+          message: trimmed,
+          language: replyLang,
+          extracted: draftEntities,
+          comparison,
+          history: mapHistoryForBackend(historySnapshot),
+          fallbackText: fallback,
+        });
+        setIsGeneratingAI(false);
+
+        appendMessage('assistant', aiRes.reply, replyLang);
+        voice.speak(aiRes.reply, replyLang);
+        return;
+      }
 
       const merged: ExtractedEntities = isFreshComplete
         ? newlyExtracted
@@ -108,7 +164,14 @@ export function App() {
       if (!merged.location) missingFields.push('location');
 
       if (missingFields.length === 0 && merged.crop && merged.quantityKg && merged.location) {
-        runComparisonAndSpeak(merged.crop, merged.quantityKg, merged.location, activeLang);
+        await runComparisonAndSpeak(
+          merged.crop,
+          merged.quantityKg,
+          merged.location,
+          activeLang,
+          trimmed,
+          historySnapshot
+        );
         return;
       }
 
@@ -129,10 +192,30 @@ export function App() {
         followUp = ui.askMissingMultiple(labels);
       }
 
-      appendMessage('assistant', followUp, activeLang);
-      voice.speak(followUp, activeLang);
+      setIsGeneratingAI(true);
+      const aiRes = await requestAIChatResponse({
+        message: trimmed,
+        language: activeLang,
+        extracted: merged,
+        comparison: null,
+        history: mapHistoryForBackend(historySnapshot),
+        fallbackText: followUp,
+      });
+      setIsGeneratingAI(false);
+
+      appendMessage('assistant', aiRes.reply, activeLang);
+      voice.speak(aiRes.reply, activeLang);
     },
-    [appendMessage, draftEntities, expectedMissing, lang, runComparisonAndSpeak, voice]
+    [
+      appendMessage,
+      comparison,
+      draftEntities,
+      expectedMissing,
+      lang,
+      messages,
+      runComparisonAndSpeak,
+      voice,
+    ]
   );
 
   const handleMicClick = () => {
@@ -190,11 +273,13 @@ export function App() {
     e.preventDefault();
     if (draftEntities.crop && draftEntities.quantityKg && draftEntities.location) {
       setIsEditingDetails(false);
-      runComparisonAndSpeak(
+      void runComparisonAndSpeak(
         draftEntities.crop,
         draftEntities.quantityKg,
         draftEntities.location,
-        lang
+        lang,
+        `${draftEntities.quantityKg} kg ${draftEntities.crop} in ${draftEntities.location}`,
+        messages
       );
     }
   };
@@ -303,9 +388,11 @@ export function App() {
               <p className="text-base sm:text-lg font-bold text-emerald-950">
                 {voice.isListening
                   ? t.listening
-                  : voice.isSpeaking
-                    ? t.speaking
-                    : t.tapToSpeak}
+                  : isGeneratingAI
+                    ? t.aiThinking
+                    : voice.isSpeaking
+                      ? t.speaking
+                      : t.tapToSpeak}
               </p>
               <p className="text-xs sm:text-sm text-stone-500">{t.listeningHint}</p>
             </div>
@@ -557,7 +644,37 @@ export function App() {
                     </span>
                   </div>
                 ))}
+
+                {isGeneratingAI && (
+                  <div className="flex items-start">
+                    <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-sm bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs sm:text-sm text-emerald-900">
+                      <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                      <span>{t.aiThinking}</span>
+                    </div>
+                  </div>
+                )}
               </div>
+
+              {comparison && (
+                <div className="pt-2 border-t border-stone-100 space-y-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                    {t.followUpHeading}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {t.followUpChips.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        disabled={isGeneratingAI}
+                        onClick={() => void processUserQuery(chip, lang)}
+                        className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-700 hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-900 transition cursor-pointer disabled:opacity-50"
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </section>
         )}
