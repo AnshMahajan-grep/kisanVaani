@@ -276,6 +276,13 @@ git push origin feature/your-feature
 
 ---
 
+## 👥 Authors & Contributors
+
+- **[Jenil1905](https://github.com/Jenil1905)** — Core Architecture, Groq AI Integration & Backend
+- **[AnshMahajan-grep](https://github.com/AnshMahajan-grep)** — Smart Crop Market Dashboard & Premium UI Redesign
+
+---
+
 ## 📄 License
 
 MIT © KisanVaani Contributors
