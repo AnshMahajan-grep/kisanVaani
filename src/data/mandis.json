@@ -1,0 +1,824 @@
+{
+  "sampleNotice": "SAMPLE DATA – Demonstration prices for hackathon prototype only. Not live APMC rates.",
+  "lastDatasetSync": "Sample Snapshot • Today, 09:30 AM IST",
+  "crops": [
+    {
+      "id": "tomato",
+      "names": {
+        "en-IN": "Tomatoes",
+        "hi-IN": "टमाटर",
+        "gu-IN": "ટમેટા"
+      },
+      "aliases": [
+        "tomato",
+        "tomatoes",
+        "tamatar",
+        "tamaatar",
+        "tameta",
+        "tamatar",
+        "टमाटर",
+        "ટમેટા",
+        "ટમેટાં"
+      ],
+      "perishability": "high",
+      "shelfLifeDays": 3,
+      "sampleTrend7d": [1950, 2000, 2080, 2120, 2150, 2180, 2200],
+      "sellAdviceKey": "sell_now"
+    },
+    {
+      "id": "onion",
+      "names": {
+        "en-IN": "Onions",
+        "hi-IN": "प्याज",
+        "gu-IN": "ડુંગળી"
+      },
+      "aliases": [
+        "onion",
+        "onions",
+        "pyaz",
+        "pyaaz",
+        "kanda",
+        "dungri",
+        "dungli",
+        "प्याज",
+        "प्याज़",
+        "कांदा",
+        "ડુંગળી"
+      ],
+      "perishability": "medium",
+      "shelfLifeDays": 18,
+      "sampleTrend7d": [2400, 2450, 2500, 2520, 2580, 2620, 2650],
+      "sellAdviceKey": "flexible"
+    },
+    {
+      "id": "potato",
+      "names": {
+        "en-IN": "Potatoes",
+        "hi-IN": "आलू",
+        "gu-IN": "બટાકા"
+      },
+      "aliases": [
+        "potato",
+        "potatoes",
+        "aloo",
+        "alu",
+        "bataka",
+        "batata",
+        "आलू",
+        "બટાકા",
+        "બટાટા"
+      ],
+      "perishability": "medium",
+      "shelfLifeDays": 25,
+      "sampleTrend7d": [1650, 1640, 1620, 1600, 1590, 1580, 1560],
+      "sellAdviceKey": "sell_now"
+    },
+    {
+      "id": "wheat",
+      "names": {
+        "en-IN": "Wheat",
+        "hi-IN": "गेहूं",
+        "gu-IN": "ઘઉં"
+      },
+      "aliases": [
+        "wheat",
+        "gehun",
+        "gehu",
+        "ghau",
+        "ghav",
+        "गेहूं",
+        "गेहूँ",
+        "ઘઉં"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 180,
+      "sampleTrend7d": [2380, 2400, 2420, 2440, 2460, 2490, 2520],
+      "sellAdviceKey": "can_wait"
+    },
+    {
+      "id": "cotton",
+      "names": {
+        "en-IN": "Cotton",
+        "hi-IN": "कपास",
+        "gu-IN": "કપાસ"
+      },
+      "aliases": [
+        "cotton",
+        "kapas",
+        "kapaas",
+        "rui",
+        "कपास",
+        "કપાસ"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 150,
+      "sampleTrend7d": [6900, 6950, 7020, 7050, 7100, 7150, 7200],
+      "sellAdviceKey": "can_wait"
+    },
+    {
+      "id": "groundnut",
+      "names": {
+        "en-IN": "Groundnut",
+        "hi-IN": "मूंगफली",
+        "gu-IN": "મગફળી"
+      },
+      "aliases": [
+        "groundnut",
+        "groundnuts",
+        "peanut",
+        "peanuts",
+        "moongfali",
+        "mungfali",
+        "magfali",
+        "singdana",
+        "मूंगफली",
+        "મગફળી"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 120,
+      "sampleTrend7d": [6100, 6120, 6180, 6200, 6220, 6250, 6280],
+      "sellAdviceKey": "can_wait"
+    },
+    {
+      "id": "rice",
+      "names": {
+        "en-IN": "Paddy / Rice",
+        "hi-IN": "धान / चावल",
+        "gu-IN": "ડાંગર / ચોખા"
+      },
+      "aliases": [
+        "rice",
+        "paddy",
+        "dhan",
+        "chawal",
+        "chokha",
+        "dangar",
+        "धान",
+        "चावल",
+        "ડાંગર",
+        "ચોખા"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 180,
+      "sampleTrend7d": [2900, 2910, 2930, 2940, 2950, 2960, 2980],
+      "sellAdviceKey": "flexible"
+    },
+    {
+      "id": "soybean",
+      "names": {
+        "en-IN": "Soybean",
+        "hi-IN": "सोयाबीन",
+        "gu-IN": "સોયાબીન"
+      },
+      "aliases": [
+        "soybean",
+        "soyabean",
+        "soya",
+        "सोयाबीन",
+        "સોયાબીન"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 150,
+      "sampleTrend7d": [4650, 4620, 4600, 4580, 4560, 4550, 4540],
+      "sellAdviceKey": "flexible"
+    },
+    {
+      "id": "maize",
+      "names": {
+        "en-IN": "Maize",
+        "hi-IN": "मक्का",
+        "gu-IN": "મકાઈ"
+      },
+      "aliases": [
+        "maize",
+        "corn",
+        "makka",
+        "makai",
+        "bhutta",
+        "मक्का",
+        "મકાઈ"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 120,
+      "sampleTrend7d": [2100, 2120, 2140, 2150, 2160, 2180, 2200],
+      "sellAdviceKey": "flexible"
+    },
+    {
+      "id": "mustard",
+      "names": {
+        "en-IN": "Mustard",
+        "hi-IN": "सरसों",
+        "gu-IN": "રાઈ"
+      },
+      "aliases": [
+        "mustard",
+        "sarson",
+        "sarso",
+        "rai",
+        "raydo",
+        "सरसों",
+        "રાઈ",
+        "સરસવ"
+      ],
+      "perishability": "low",
+      "shelfLifeDays": 180,
+      "sampleTrend7d": [5400, 5450, 5480, 5500, 5540, 5580, 5620],
+      "sellAdviceKey": "can_wait"
+    },
+    {
+      "id": "chilli",
+      "names": {
+        "en-IN": "Green Chilli",
+        "hi-IN": "हरी मिर्च",
+        "gu-IN": "લીલા મરચા"
+      },
+      "aliases": [
+        "chilli",
+        "chillies",
+        "chili",
+        "mirch",
+        "mirchi",
+        "marcha",
+        "marchu",
+        "मिर्च",
+        "हरी मिर्च",
+        "મરચા",
+        "મરચાં"
+      ],
+      "perishability": "high",
+      "shelfLifeDays": 4,
+      "sampleTrend7d": [3600, 3650, 3700, 3680, 3720, 3750, 3800],
+      "sellAdviceKey": "sell_now"
+    },
+    {
+      "id": "mango",
+      "names": {
+        "en-IN": "Mango",
+        "hi-IN": "आम",
+        "gu-IN": "કેરી"
+      },
+      "aliases": [
+        "mango",
+        "mangoes",
+        "aam",
+        "keri",
+        "kesar",
+        "alphonso",
+        "आम",
+        "કેરી"
+      ],
+      "perishability": "high",
+      "shelfLifeDays": 5,
+      "sampleTrend7d": [5200, 5150, 5100, 5050, 5000, 4950, 4900],
+      "sellAdviceKey": "sell_now"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "bangalore",
+      "regionName": "Bengaluru Region",
+      "state": "Karnataka",
+      "keywords": [
+        "bangalore",
+        "bengaluru",
+        "blr",
+        "kolar",
+        "yeshwanthpur",
+        "hoskote",
+        "tumkur",
+        "बेंगलुरु",
+        "बंगलौर",
+        "બેંગ્લોર",
+        "બેંગલુરુ"
+      ],
+      "markets": [
+        {
+          "id": "blr-kr",
+          "name": "KR Market (Kalasipalya)",
+          "location": "Bengaluru, Karnataka",
+          "distanceKm": 12,
+          "transportBase": 250,
+          "transportPerKmPerQuintal": 2.8,
+          "loadingPerQuintal": 40,
+          "marketFeePercent": 1.5,
+          "otherExpensesBase": 80,
+          "prices": {
+            "tomato": { "min": 1950, "max": 2400, "modal": 2200, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "onion": { "min": 2350, "max": 2850, "modal": 2650, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "potato": { "min": 1450, "max": 1750, "modal": 1600, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2350, "max": 2650, "modal": 2500, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6800, "max": 7300, "modal": 7050, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 5950, "max": 6450, "modal": 6200, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "rice": { "min": 2850, "max": 3250, "modal": 3050, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4350, "max": 4700, "modal": 4520, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "maize": { "min": 2050, "max": 2350, "modal": 2200, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5300, "max": 5750, "modal": 5520, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3500, "max": 4100, "modal": 3820, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "mango": { "min": 4700, "max": 5400, "modal": 5050, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "blr-yeshwanthpur",
+          "name": "Yeshwanthpur APMC Yard",
+          "location": "North Bengaluru, Karnataka",
+          "distanceKm": 18,
+          "transportBase": 320,
+          "transportPerKmPerQuintal": 2.6,
+          "loadingPerQuintal": 44,
+          "marketFeePercent": 2.0,
+          "otherExpensesBase": 100,
+          "prices": {
+            "tomato": { "min": 1880, "max": 2320, "modal": 2120, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "onion": { "min": 2400, "max": 2800, "modal": 2600, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "potato": { "min": 1400, "max": 1700, "modal": 1560, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2400, "max": 2680, "modal": 2540, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6850, "max": 7350, "modal": 7100, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6000, "max": 6500, "modal": 6250, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "rice": { "min": 2900, "max": 3300, "modal": 3100, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4400, "max": 4750, "modal": 4560, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "maize": { "min": 2100, "max": 2380, "modal": 2230, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5350, "max": 5800, "modal": 5580, "lastUpdated": "Today, 08:45 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3400, "max": 4000, "modal": 3740, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "mango": { "min": 4650, "max": 5300, "modal": 4950, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "blr-kolar",
+          "name": "Kolar APMC Market",
+          "location": "Kolar, Karnataka",
+          "distanceKm": 68,
+          "transportBase": 500,
+          "transportPerKmPerQuintal": 2.8,
+          "loadingPerQuintal": 50,
+          "marketFeePercent": 2.0,
+          "otherExpensesBase": 120,
+          "prices": {
+            "tomato": { "min": 2100, "max": 2580, "modal": 2350, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "onion": { "min": 2480, "max": 2920, "modal": 2720, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "potato": { "min": 1520, "max": 1820, "modal": 1680, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2420, "max": 2720, "modal": 2580, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6950, "max": 7450, "modal": 7200, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6100, "max": 6600, "modal": 6350, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "rice": { "min": 2950, "max": 3350, "modal": 3150, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4450, "max": 4800, "modal": 4620, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "maize": { "min": 2120, "max": 2420, "modal": 2280, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5420, "max": 5880, "modal": 5650, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3650, "max": 4250, "modal": 3950, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mango": { "min": 4850, "max": 5550, "modal": 5200, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gujarat_central",
+      "regionName": "Central Gujarat",
+      "state": "Gujarat",
+      "keywords": [
+        "anand",
+        "ahmedabad",
+        "amdavad",
+        "vadodara",
+        "baroda",
+        "nadiad",
+        "kheda",
+        "surat",
+        "bharuch",
+        "gandhinagar",
+        "mehsana",
+        "આણંદ",
+        "અમદાવાદ",
+        "વડોદરા",
+        "સુરત",
+        "आनंद",
+        "अहमदाबाद",
+        "वडोदरा",
+        "सूरत"
+      ],
+      "markets": [
+        {
+          "id": "guj-anand",
+          "name": "Anand APMC Market",
+          "location": "Anand, Gujarat",
+          "distanceKm": 10,
+          "transportBase": 220,
+          "transportPerKmPerQuintal": 2.6,
+          "loadingPerQuintal": 36,
+          "marketFeePercent": 1.2,
+          "otherExpensesBase": 75,
+          "prices": {
+            "tomato": { "min": 1900, "max": 2350, "modal": 2150, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "onion": { "min": 2250, "max": 2700, "modal": 2500, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "potato": { "min": 1480, "max": 1760, "modal": 1620, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2450, "max": 2750, "modal": 2600, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7000, "max": 7550, "modal": 7280, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6100, "max": 6600, "modal": 6350, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "rice": { "min": 2800, "max": 3200, "modal": 3000, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4400, "max": 4750, "modal": 4560, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "maize": { "min": 2080, "max": 2360, "modal": 2220, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5450, "max": 5850, "modal": 5650, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3550, "max": 4150, "modal": 3850, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mango": { "min": 4900, "max": 5600, "modal": 5250, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "guj-vadodara",
+          "name": "Sayajipura APMC, Vadodara",
+          "location": "Vadodara, Gujarat",
+          "distanceKm": 38,
+          "transportBase": 360,
+          "transportPerKmPerQuintal": 2.7,
+          "loadingPerQuintal": 42,
+          "marketFeePercent": 1.5,
+          "otherExpensesBase": 95,
+          "prices": {
+            "tomato": { "min": 1850, "max": 2250, "modal": 2080, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "onion": { "min": 2300, "max": 2740, "modal": 2540, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "potato": { "min": 1440, "max": 1720, "modal": 1580, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2420, "max": 2700, "modal": 2560, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6950, "max": 7450, "modal": 7200, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6050, "max": 6520, "modal": 6280, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "rice": { "min": 2780, "max": 3150, "modal": 2960, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4380, "max": 4700, "modal": 4520, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "maize": { "min": 2050, "max": 2320, "modal": 2180, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5400, "max": 5800, "modal": 5600, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3500, "max": 4050, "modal": 3780, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" },
+            "mango": { "min": 4800, "max": 5500, "modal": 5150, "lastUpdated": "Today, 08:50 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "guj-ahmedabad",
+          "name": "Sardar Patel APMC, Ahmedabad",
+          "location": "Ahmedabad, Gujarat",
+          "distanceKm": 62,
+          "transportBase": 480,
+          "transportPerKmPerQuintal": 2.9,
+          "loadingPerQuintal": 48,
+          "marketFeePercent": 2.0,
+          "otherExpensesBase": 115,
+          "prices": {
+            "tomato": { "min": 2050, "max": 2500, "modal": 2280, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "onion": { "min": 2380, "max": 2860, "modal": 2640, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "potato": { "min": 1520, "max": 1820, "modal": 1680, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2500, "max": 2820, "modal": 2660, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7100, "max": 7650, "modal": 7380, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6180, "max": 6700, "modal": 6440, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "rice": { "min": 2900, "max": 3320, "modal": 3120, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4480, "max": 4840, "modal": 4650, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "maize": { "min": 2120, "max": 2440, "modal": 2280, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5520, "max": 5960, "modal": 5740, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3680, "max": 4300, "modal": 3980, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mango": { "min": 5050, "max": 5800, "modal": 5420, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gujarat_saurashtra",
+      "regionName": "Saurashtra Region",
+      "state": "Gujarat",
+      "keywords": [
+        "rajkot",
+        "gondal",
+        "junagadh",
+        "jamnagar",
+        "bhavnagar",
+        "amreli",
+        "morbi",
+        "રાજકોટ",
+        "ગોંડલ",
+        "જૂનાગઢ",
+        "જામનગર",
+        "राजकोट",
+        "गोंडल",
+        "जूनागढ़"
+      ],
+      "markets": [
+        {
+          "id": "sau-rajkot",
+          "name": "Bedi APMC, Rajkot",
+          "location": "Rajkot, Gujarat",
+          "distanceKm": 11,
+          "transportBase": 240,
+          "transportPerKmPerQuintal": 2.5,
+          "loadingPerQuintal": 38,
+          "marketFeePercent": 1.25,
+          "otherExpensesBase": 80,
+          "prices": {
+            "tomato": { "min": 1850, "max": 2300, "modal": 2100, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "onion": { "min": 2300, "max": 2750, "modal": 2550, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "potato": { "min": 1450, "max": 1750, "modal": 1600, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2480, "max": 2780, "modal": 2630, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7150, "max": 7650, "modal": 7400, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6250, "max": 6800, "modal": 6520, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "rice": { "min": 2750, "max": 3150, "modal": 2950, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4420, "max": 4760, "modal": 4580, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "maize": { "min": 2060, "max": 2340, "modal": 2200, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5460, "max": 5880, "modal": 5660, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3600, "max": 4150, "modal": 3880, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" },
+            "mango": { "min": 4950, "max": 5650, "modal": 5300, "lastUpdated": "Today, 09:05 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "sau-gondal",
+          "name": "Gondal APMC Market Yard",
+          "location": "Gondal, Gujarat",
+          "distanceKm": 39,
+          "transportBase": 380,
+          "transportPerKmPerQuintal": 2.7,
+          "loadingPerQuintal": 40,
+          "marketFeePercent": 1.5,
+          "otherExpensesBase": 90,
+          "prices": {
+            "tomato": { "min": 1800, "max": 2220, "modal": 2020, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "onion": { "min": 2400, "max": 2880, "modal": 2680, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "potato": { "min": 1420, "max": 1700, "modal": 1560, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2460, "max": 2740, "modal": 2600, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7200, "max": 7720, "modal": 7460, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6350, "max": 6920, "modal": 6640, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "rice": { "min": 2720, "max": 3100, "modal": 2920, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4380, "max": 4720, "modal": 4540, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "maize": { "min": 2040, "max": 2300, "modal": 2160, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5440, "max": 5840, "modal": 5640, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3700, "max": 4300, "modal": 4020, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "mango": { "min": 4900, "max": 5550, "modal": 5220, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "sau-junagadh",
+          "name": "Junagadh APMC",
+          "location": "Junagadh, Gujarat",
+          "distanceKm": 88,
+          "transportBase": 560,
+          "transportPerKmPerQuintal": 2.9,
+          "loadingPerQuintal": 45,
+          "marketFeePercent": 1.8,
+          "otherExpensesBase": 110,
+          "prices": {
+            "tomato": { "min": 1950, "max": 2400, "modal": 2180, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "onion": { "min": 2360, "max": 2800, "modal": 2590, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "potato": { "min": 1490, "max": 1790, "modal": 1640, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2510, "max": 2810, "modal": 2660, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7100, "max": 7620, "modal": 7350, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6300, "max": 6860, "modal": 6580, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "rice": { "min": 2800, "max": 3200, "modal": 3000, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4450, "max": 4800, "modal": 4620, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "maize": { "min": 2100, "max": 2380, "modal": 2240, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5500, "max": 5920, "modal": 5710, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3620, "max": 4200, "modal": 3910, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" },
+            "mango": { "min": 5200, "max": 6000, "modal": 5600, "lastUpdated": "Today, 09:15 AM (SAMPLE DATA)" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "regionName": "Pune & Nashik Belt",
+      "state": "Maharashtra",
+      "keywords": [
+        "pune",
+        "nashik",
+        "nasik",
+        "lasalgaon",
+        "mumbai",
+        "nagpur",
+        "kolhapur",
+        "satara",
+        "पुणे",
+        "नाशिक",
+        "मुंबई",
+        "પુણે",
+        "નાશિક"
+      ],
+      "markets": [
+        {
+          "id": "mh-pune",
+          "name": "Gultekdi Market Yard, Pune",
+          "location": "Pune, Maharashtra",
+          "distanceKm": 14,
+          "transportBase": 260,
+          "transportPerKmPerQuintal": 2.7,
+          "loadingPerQuintal": 42,
+          "marketFeePercent": 1.5,
+          "otherExpensesBase": 85,
+          "prices": {
+            "tomato": { "min": 1920, "max": 2380, "modal": 2160, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "onion": { "min": 2400, "max": 2850, "modal": 2620, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "potato": { "min": 1480, "max": 1780, "modal": 1630, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2440, "max": 2740, "modal": 2590, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6900, "max": 7400, "modal": 7150, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6000, "max": 6500, "modal": 6250, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "rice": { "min": 2900, "max": 3300, "modal": 3100, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4450, "max": 4800, "modal": 4620, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "maize": { "min": 2080, "max": 2380, "modal": 2230, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5350, "max": 5780, "modal": 5560, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3520, "max": 4100, "modal": 3810, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mango": { "min": 5100, "max": 5850, "modal": 5480, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "mh-lasalgaon",
+          "name": "Lasalgaon APMC",
+          "location": "Nashik District, Maharashtra",
+          "distanceKm": 52,
+          "transportBase": 420,
+          "transportPerKmPerQuintal": 2.8,
+          "loadingPerQuintal": 44,
+          "marketFeePercent": 1.6,
+          "otherExpensesBase": 100,
+          "prices": {
+            "tomato": { "min": 1850, "max": 2280, "modal": 2080, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "onion": { "min": 2550, "max": 3020, "modal": 2800, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "potato": { "min": 1440, "max": 1720, "modal": 1580, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2400, "max": 2700, "modal": 2550, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6880, "max": 7380, "modal": 7130, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 5980, "max": 6480, "modal": 6220, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "rice": { "min": 2850, "max": 3240, "modal": 3040, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4480, "max": 4840, "modal": 4660, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "maize": { "min": 2060, "max": 2350, "modal": 2200, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5320, "max": 5740, "modal": 5530, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3480, "max": 4020, "modal": 3750, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" },
+            "mango": { "min": 4950, "max": 5650, "modal": 5300, "lastUpdated": "Today, 09:00 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "mh-vashi",
+          "name": "Vashi APMC Market",
+          "location": "Navi Mumbai, Maharashtra",
+          "distanceKm": 118,
+          "transportBase": 680,
+          "transportPerKmPerQuintal": 3.0,
+          "loadingPerQuintal": 52,
+          "marketFeePercent": 2.0,
+          "otherExpensesBase": 130,
+          "prices": {
+            "tomato": { "min": 2080, "max": 2560, "modal": 2320, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "onion": { "min": 2580, "max": 3060, "modal": 2820, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "potato": { "min": 1560, "max": 1880, "modal": 1720, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2520, "max": 2840, "modal": 2680, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "cotton": { "min": 7020, "max": 7550, "modal": 7280, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6120, "max": 6640, "modal": 6380, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "rice": { "min": 3000, "max": 3440, "modal": 3220, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4520, "max": 4880, "modal": 4700, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "maize": { "min": 2160, "max": 2480, "modal": 2320, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5460, "max": 5900, "modal": 5680, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3700, "max": 4350, "modal": 4020, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mango": { "min": 5300, "max": 6150, "modal": 5720, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "north_central",
+      "regionName": "Regional Mandi Cluster",
+      "state": "India",
+      "keywords": [
+        "indore",
+        "bhopal",
+        "lucknow",
+        "agra",
+        "kanpur",
+        "jaipur",
+        "delhi",
+        "ludhiana",
+        "patna",
+        "इंदौर",
+        "भोपाल",
+        "लखनऊ",
+        "जयपुर",
+        "दिल्ली",
+        "ઈન્દોર",
+        "જયપુર"
+      ],
+      "markets": [
+        {
+          "id": "nc-local",
+          "name": "Local Krishi Upaj Mandi",
+          "location": "Nearby Town Yard",
+          "distanceKm": 13,
+          "transportBase": 230,
+          "transportPerKmPerQuintal": 2.6,
+          "loadingPerQuintal": 38,
+          "marketFeePercent": 1.4,
+          "otherExpensesBase": 80,
+          "prices": {
+            "tomato": { "min": 1880, "max": 2320, "modal": 2120, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "onion": { "min": 2280, "max": 2720, "modal": 2520, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "potato": { "min": 1440, "max": 1720, "modal": 1580, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2420, "max": 2700, "modal": 2560, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6850, "max": 7350, "modal": 7100, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 5980, "max": 6480, "modal": 6230, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "rice": { "min": 2820, "max": 3220, "modal": 3020, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4420, "max": 4760, "modal": 4590, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "maize": { "min": 2060, "max": 2340, "modal": 2200, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5450, "max": 5860, "modal": 5650, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3500, "max": 4050, "modal": 3780, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" },
+            "mango": { "min": 4750, "max": 5450, "modal": 5100, "lastUpdated": "Today, 09:10 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "nc-district",
+          "name": "District Central APMC",
+          "location": "District Headquarters",
+          "distanceKm": 36,
+          "transportBase": 360,
+          "transportPerKmPerQuintal": 2.7,
+          "loadingPerQuintal": 42,
+          "marketFeePercent": 1.6,
+          "otherExpensesBase": 95,
+          "prices": {
+            "tomato": { "min": 1840, "max": 2240, "modal": 2050, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "onion": { "min": 2240, "max": 2680, "modal": 2480, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "potato": { "min": 1400, "max": 1680, "modal": 1540, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2400, "max": 2660, "modal": 2530, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6800, "max": 7280, "modal": 7040, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 5920, "max": 6400, "modal": 6160, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "rice": { "min": 2780, "max": 3160, "modal": 2970, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4480, "max": 4840, "modal": 4660, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "maize": { "min": 2020, "max": 2300, "modal": 2160, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5400, "max": 5800, "modal": 5600, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3420, "max": 3980, "modal": 3700, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" },
+            "mango": { "min": 4680, "max": 5320, "modal": 5000, "lastUpdated": "Today, 08:55 AM (SAMPLE DATA)" }
+          }
+        },
+        {
+          "id": "nc-mega",
+          "name": "Regional Mega Mandi",
+          "location": "State Trade Hub",
+          "distanceKm": 78,
+          "transportBase": 540,
+          "transportPerKmPerQuintal": 2.9,
+          "loadingPerQuintal": 48,
+          "marketFeePercent": 2.0,
+          "otherExpensesBase": 120,
+          "prices": {
+            "tomato": { "min": 2020, "max": 2480, "modal": 2260, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "onion": { "min": 2400, "max": 2860, "modal": 2650, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "potato": { "min": 1520, "max": 1820, "modal": 1670, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "wheat": { "min": 2490, "max": 2790, "modal": 2640, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "cotton": { "min": 6980, "max": 7500, "modal": 7240, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "groundnut": { "min": 6080, "max": 6600, "modal": 6340, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "rice": { "min": 2920, "max": 3340, "modal": 3130, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "soybean": { "min": 4520, "max": 4880, "modal": 4700, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "maize": { "min": 2120, "max": 2420, "modal": 2270, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mustard": { "min": 5540, "max": 5980, "modal": 5760, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "chilli": { "min": 3620, "max": 4220, "modal": 3920, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" },
+            "mango": { "min": 4950, "max": 5680, "modal": 5320, "lastUpdated": "Today, 09:20 AM (SAMPLE DATA)" }
+          }
+        }
+      ]
+    }
+  ],
+  "weatherScenarios": [
+    {
+      "id": "clear",
+      "condition": {
+        "en-IN": "Clear & Dry Skies",
+        "hi-IN": "साफ और शुष्क मौसम",
+        "gu-IN": "સ્વચ્છ અને સૂકું હવામાન"
+      },
+      "temperatureC": 29,
+      "rainChancePercent": 10,
+      "humidityPercent": 42,
+      "impactTag": "favorable",
+      "advisory": {
+        "en-IN": "Good road and transport conditions. Minimal spoilage risk during transit to nearby mandis.",
+        "hi-IN": "सड़क और परिवहन की स्थिति अच्छी है। नजदीकी मंडी तक ले जाने में फसल खराब होने का जोखिम बहुत कम है।",
+        "gu-IN": "રસ્તા અને પરિવહનની સ્થિતિ સારી છે. નજીકની મંડી સુધી લઈ જવામાં પાક બગડવાનું જોખમ ખૂબ ઓછું છે."
+      }
+    },
+    {
+      "id": "light_rain",
+      "condition": {
+        "en-IN": "Light Rain & High Humidity",
+        "hi-IN": "हल्की बारिश और अधिक नमी",
+        "gu-IN": "હળવો વરસાદ અને વધુ ભેજ"
+      },
+      "temperatureC": 25,
+      "rainChancePercent": 70,
+      "humidityPercent": 82,
+      "impactTag": "urgent",
+      "advisory": {
+        "en-IN": "High moisture increases spoilage for perishable crops and can delay distant transport. Prefer the closest covered mandi and sell today.",
+        "hi-IN": "अधिक नमी से जल्दी खराब होने वाली फसलों को नुकसान हो सकता है और दूर की मंडी में देरी हो सकती है। आज ही नजदीकी मंडी में बेचें।",
+        "gu-IN": "વધુ ભેજને કારણે જલ્દી બગડતા પાકને નુકસાન થઈ શકે છે અને દૂરની મંડીમાં મોડું થઈ શકે છે. આજે જ નજીકની મંડીમાં વેચવું હિતાવહ છે."
+      }
+    },
+    {
+      "id": "heatwave",
+      "condition": {
+        "en-IN": "Hot Afternoon (38°C)",
+        "hi-IN": "तेज गर्मी (38°C)",
+        "gu-IN": "વધુ ગરમી (38°C)"
+      },
+      "temperatureC": 38,
+      "rainChancePercent": 5,
+      "humidityPercent": 28,
+      "impactTag": "caution",
+      "advisory": {
+        "en-IN": "Afternoon heat causes weight loss in vegetables and fruits. Transport early morning and choose a nearby mandi.",
+        "hi-IN": "तेज धूप से सब्जियों और फलों का वजन घट सकता है। सुबह जल्दी परिवहन करें और नजदीकी मंडी चुनें।",
+        "gu-IN": "બપોરની ગરમીથી શાકભાજી અને ફળોનું વજન ઘટી શકે છે. વહેલી સવારે પરિવહન કરો અને નજીકની મંડી પસંદ કરો."
+      }
+    }
+  ]
+}
