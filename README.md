@@ -28,18 +28,27 @@ KisanVaani is a voice-first agricultural market intelligence assistant built for
 ## Tech Stack
 
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, Lucide Icons
+- **Backend API:** Node.js + Express (`server/app.mjs`, `server/groqService.mjs`)
+- **AI Layer (Optional):** Groq Chat Completions API (`llama-3.3-70b-versatile`) for natural multilingual explanations & follow-ups, with automatic deterministic fallback
 - **Voice:** Browser Web Speech API + SpeechSynthesis API
-- **Data & NLU:** Local JSON demonstration dataset (`src/data/mandis.json`) + deterministic multilingual entity extractor (`src/utils/nlu.ts`)
-- **Containerization:** Docker + Nginx (`docker compose up --build`)
+- **Data & NLU:** Local JSON demonstration dataset (`src/data/mandis.json`) + deterministic multilingual entity extractor (`src/utils/nlu.ts`) + deterministic net-earnings engine (`src/utils/mandiEngine.ts`)
+- **Containerization:** Docker Compose (`backend` + `kisanvaani` Nginx frontend)
 
 ---
 
 ## Quick Start with Docker Compose (Recommended)
 
-No `.env` file or API keys are required.
+KisanVaani works **with or without** a Groq API key. No `.env` file is required.
 
+### Option A: Run without an API key (Deterministic Fallback Mode)
 ```bash
 docker compose up --build
+```
+
+### Option B: Run with Groq AI-Powered Conversational Responses
+Pass your Groq API key via environment variable (or in an untracked `.env` file based on `.env.example`):
+```bash
+GROQ_API_KEY=your_groq_api_key_here docker compose up --build
 ```
 
 Once started, open:
@@ -58,10 +67,13 @@ docker compose down
 # Install dependencies
 npm install
 
-# Run unit tests (NLU + Mandi Comparison Engine)
+# Run unit & backend tests
 npm test
 
-# Start development server
+# Terminal 1: Start backend API (port 3001)
+GROQ_API_KEY=your_groq_api_key_here npm run server
+
+# Terminal 2: Start Vite frontend (port 5173, proxies /api to 3001)
 npm run dev
 
 # Build production bundle
